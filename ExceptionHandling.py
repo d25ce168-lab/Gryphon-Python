@@ -1,24 +1,28 @@
-balance = 10000
+class InsufficientBalanceError(Exception):
+    pass
+
+balance = 5000
 
 try:
     amount = int(input("Enter withdrawal amount: "))
 
     if amount <= 0:
-        raise ValueError("Enter a valid amount")
+        raise ValueError("Amount must be greater than zero")
 
     if amount > balance:
-        raise Exception("Insufficient balance")
+        raise InsufficientBalanceError("Insufficient account balance!")
 
     balance = balance - amount
 
-    print("Withdrawal Successful!")
-    print("Remaining Balance:", balance)
+    print("Withdrawal successful!")
+    print("Remaining balance:", balance)
+
+except InsufficientBalanceError as e:
+    print("Transaction Failed:", e)
 
 except ValueError as e:
     print("Invalid Input:", e)
 
-except Exception as e:
-    print("Error:", e)
-
 finally:
-    print("Thank you for using ATM!")
+    print("Thank You for using our ATM Services!")                         # Print
+    
